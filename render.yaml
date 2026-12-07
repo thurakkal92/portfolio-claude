@@ -20,7 +20,7 @@ services:
       - key: CONTACT_FROM
         value: "no-reply@thurakkal.com"
       - key: CONTACT_TO
-        value: "nabeel.thurakkal92@gmail.com"
+        value: "nabeel@thurakkal.com"
       - key: CONTACT_RATE_LIMIT_PER_HOUR
         value: "5"
       - key: RUN_MIGRATIONS

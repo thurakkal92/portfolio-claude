@@ -34,7 +34,7 @@ services:
       ALLOWED_ORIGINS: "http://localhost:3000"
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       CONTACT_FROM: ${CONTACT_FROM:-no-reply@thurakkal.com}
-      CONTACT_TO: ${CONTACT_TO:-nabeel.thurakkal92@gmail.com}
+      CONTACT_TO: ${CONTACT_TO:-nabeel@thurakkal.com}
       CONTACT_RATE_LIMIT_PER_HOUR: "5"
       RUN_MIGRATIONS: "true"
       SEED_ON_START: "true"

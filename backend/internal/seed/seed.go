@@ -532,7 +532,7 @@ func insertSocialLinks(ctx context.Context, tx pgx.Tx) error {
 		kind, href, label string
 		order             int
 	}{
-		{"email", "mailto:nabeel.thurakkal92@gmail.com", "Email", 0},
+		{"email", "mailto:nabeel@thurakkal.com", "Email", 0},
 		{"linkedin", "https://linkedin.com/in/nabeelthurakkal", "LinkedIn", 1},
 		{"github", "https://github.com/thurakkal92", "GitHub", 2},
 	}

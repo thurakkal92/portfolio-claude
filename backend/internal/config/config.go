@@ -34,7 +34,7 @@ func Load() (*Config, error) {
 		AllowedOrigins: splitCSV(getenv("ALLOWED_ORIGINS", "http://localhost:3000")),
 		ResendAPIKey:   os.Getenv("RESEND_API_KEY"),
 		ContactFrom:    getenv("CONTACT_FROM", "no-reply@thurakkal.com"),
-		ContactTo:      getenv("CONTACT_TO", "nabeel.thurakkal92@gmail.com"),
+		ContactTo:      getenv("CONTACT_TO", "nabeel@thurakkal.com"),
 		RateLimitPerHr: getenvInt("CONTACT_RATE_LIMIT_PER_HOUR", 5),
 		RunMigrations:  getenvBool("RUN_MIGRATIONS", true),
 		SeedOnStart:    getenvBool("SEED_ON_START", true),

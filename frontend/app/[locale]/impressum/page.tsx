@@ -17,7 +17,7 @@ export default async function ImpressumPage({
       <div className="text-base text-muted-foreground space-y-2">
         <p>Nabeel Thurakkal</p>
         <p>Ulm, Germany</p>
-        <p>nabeel.thurakkal92@gmail.com</p>
+        <p>nabeel@thurakkal.com</p>
       </div>
       <p className="text-sm text-muted-foreground italic">{t("comingSoon")}</p>
     </article>

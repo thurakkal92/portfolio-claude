@@ -100,7 +100,7 @@ Adding a new locale:
 
 - Set `RESEND_API_KEY` in `backend/.env`. Without it, submissions are still stored in `contact_submissions`, but no email is sent (the server logs a warning).
 - Set `CONTACT_FROM` to a sender on a domain verified in Resend. Default: `no-reply@thurakkal.com`.
-- Set `CONTACT_TO` to your inbox. Default: `nabeel.thurakkal92@gmail.com`. The Resend `reply_to` header is set to the submitter's email so replying in your inbox goes back to them.
+- Set `CONTACT_TO` to your inbox. Default: `nabeel@thurakkal.com`. The Resend `reply_to` header is set to the submitter's email so replying in your inbox goes back to them.
 
 ### DNS records to add at Namecheap for `thurakkal.com`
 
