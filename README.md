@@ -121,35 +121,36 @@ You do **not** need MX records unless you also want to receive mail at that doma
 - Skip-to-content link, focus rings, semantic landmarks, `aria-invalid` / `aria-describedby` on form fields, focus moves to the first error.
 - `prefers-reduced-motion` disables the grayscale → color hover transition on project cards.
 
-## Deployment — Vercel + Fly.io + Neon
+## Deployment — Vercel + Render + Neon
 
 Free tier across the stack, ~10 minutes end-to-end. **Run in this order** — the Vercel build fetches content from the live backend, so the backend has to be up first.
 
 ### 1. Database — Neon
 
-1. Create a project at <https://neon.tech> (free tier, EU region for low latency from Fly Frankfurt).
+1. Create a project at <https://neon.tech> (free tier, EU region for low latency from Render Frankfurt).
 2. Copy the **pooled** connection string (`...pooler.neon.tech...`) — looks like `postgres://user:pass@ep-xxx-pooler.eu-central-1.aws.neon.tech/neondb?sslmode=require`.
 
-### 2. Backend — Fly.io
+### 2. Backend — Render
 
-Install once: `brew install flyctl && fly auth signup`.
+Deployed from [`render.yaml`](render.yaml) as a Docker web service (free plan, Frankfurt region).
 
+1. In the Render dashboard: **New → Blueprint** → connect `thurakkal92/portfolio-claude`. Render reads `render.yaml` and creates the `portfolio-backend` service.
+2. Set the two secrets (both are `sync: false` in the blueprint, so they must be entered by hand) under **Service → Environment**:
+   - `DATABASE_URL` — the Neon **pooled** connection string
+   - `RESEND_API_KEY` — `re_xxx` (leave unset for now if the domain isn't verified yet; submissions are still stored, just not emailed)
+3. Deploy.
+
+All other env vars — including `CONTACT_FROM` / `CONTACT_TO` — come from `render.yaml` and sync on every deploy, so change them there rather than in the dashboard.
+
+The first deploy runs embedded migrations and seeds EN+DE content. Verify (copy the real URL from the dashboard):
 ```sh
-cd backend
-fly launch --copy-config --no-deploy        # registers the app using ./fly.toml
-fly secrets set \
-  DATABASE_URL="postgres://...pooler.neon.tech/...?sslmode=require" \
-  RESEND_API_KEY="re_xxx"                   # leave blank for now if you haven't verified yet
-fly deploy
+curl https://<your-service>.onrender.com/healthz                      # → 204
+curl "https://<your-service>.onrender.com/api/content?locale=en" | head -c 200
 ```
 
-The first deploy runs embedded migrations and seeds EN+DE content. Verify:
-```sh
-curl https://thurakkal-portfolio-backend.fly.dev/healthz   # → 204
-curl https://thurakkal-portfolio-backend.fly.dev/api/content?locale=en | head -c 200
-```
+Subsequent backend changes deploy automatically — `autoDeploy: true` in the blueprint means a push to `main` is all it takes. No CI secret or workflow needed.
 
-Subsequent backend changes deploy automatically via `.github/workflows/deploy-backend.yml` — just push to `main`. Set `FLY_API_TOKEN` once in **GitHub repo → Settings → Secrets and variables → Actions**: get the token with `fly tokens create deploy -x 999999h`.
+> **Free-plan caveat:** the service sleeps after 15 min idle, so the first request after a lull takes ~30–50 s. Once content is final, set `SEED_ON_START` to `"false"` in `render.yaml` to cut cold-start time.
 
 ### 3. Frontend — Vercel
 
@@ -157,7 +158,7 @@ In the Vercel dashboard:
 1. **New Project** → import `thurakkal92/portfolio-claude`.
 2. **Root Directory** = `frontend`. Vercel auto-detects Next.js and runs `npm install` + `next build` from there.
 3. **Environment Variables**:
-   - `API_BASE_URL` = `https://thurakkal-portfolio-backend.fly.dev`
+   - `API_BASE_URL` = `https://<your-service>.onrender.com`
    - `NEXT_PUBLIC_SITE_URL` = `https://thurakkal.com`
 4. Deploy.
 
@@ -171,7 +172,10 @@ In **Namecheap → Advanced DNS**, replace the default records with:
 |---|---|---|---|
 | A | `@` | `76.76.21.21` | Automatic |
 | CNAME | `www` | `cname.vercel-dns.com.` | Automatic |
-| CNAME | `api` | `thurakkal-portfolio-backend.fly.dev.` | Automatic |
+
+Leave the backend on its `.onrender.com` URL — a custom domain (`api.thurakkal.com`) requires Render's Starter plan at $7/mo.
+
+> Keep the existing `MX` records for `mx1`/`mx2.privateemail.com` in place — they're what makes the `nabeel@thurakkal.com` mailbox receive contact-form mail.
 
 Plus the Resend records once you add `thurakkal.com` in the Resend dashboard:
 
@@ -185,19 +189,14 @@ Propagation: usually 5–15 minutes on Namecheap.
 
 ### 5. Optional — custom backend hostname
 
-If you want the backend at `https://api.thurakkal.com` instead of the `.fly.dev` URL:
-```sh
-cd backend
-fly certs add api.thurakkal.com
-```
-Then update `API_BASE_URL` in Vercel and `ALLOWED_ORIGINS` in `fly.toml` accordingly, and redeploy.
+Render's free plan doesn't support custom domains. To put the backend on `api.thurakkal.com`, upgrade the service to **Starter** ($7/mo), add the domain under **Service → Settings → Custom Domains**, then add the `CNAME` Render shows you at Namecheap. Afterwards update `API_BASE_URL` in Vercel and `ALLOWED_ORIGINS` in `render.yaml`, and redeploy both.
 
 ### Cost summary
 
 | Service | Plan | What's included | Cost |
 |---|---|---|---|
 | Vercel | Hobby | 100 GB-hours, automatic deploys, custom domain | $0 |
-| Fly.io | Free | 3× shared-cpu-1x 256 MB VMs, 160 GB egress | $0 |
+| Render | Free | 512 MB web service, auto-deploy; sleeps after 15 min idle | $0 |
 | Neon | Free | 0.5 GB storage, autoscale to zero, branching | $0 |
 | Resend | Free | 3,000 emails/mo, 100/day | $0 |
 | **Total** | | | **$0/mo** |
