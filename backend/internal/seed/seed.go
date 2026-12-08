@@ -92,15 +92,15 @@ func insertSiteSettings(ctx context.Context, tx pgx.Tx) error {
 	rows := []s{
 		{
 			locale: "en",
-			title:  "Nabeel Thurakkal | Senior Frontend Developer",
-			desc:   "Senior Frontend Developer based in Ulm, Germany — 8+ years building scalable web solutions with React, TypeScript, and modern CSS.",
+			title:  "Nabeel Thurakkal | Senior Software Engineer",
+			desc:   "Senior Software Engineer based in Ulm, Germany — 8+ years building scalable web applications with React, TypeScript, Node.js and design systems.",
 			og:     "/og/og-image-en.png",
 			cv:     "/cv/nabeel-thurakkal-en.pdf",
 		},
 		{
 			locale: "de",
-			title:  "Nabeel Thurakkal | Senior Frontend-Entwickler",
-			desc:   "Senior Frontend-Entwickler aus Ulm, Deutschland – über 8 Jahre Erfahrung in skalierbaren Weblösungen mit React, TypeScript und modernem CSS.",
+			title:  "Nabeel Thurakkal | Senior Software Engineer",
+			desc:   "Senior Software Engineer aus Ulm, Deutschland – über 8 Jahre Erfahrung in skalierbaren Webanwendungen mit React, TypeScript, Node.js und Designsystemen.",
 			og:     "/og/og-image-de.png",
 			cv:     "/cv/nabeel-thurakkal-de.pdf",
 		},
@@ -123,17 +123,17 @@ func insertHero(ctx context.Context, tx pgx.Tx) error {
 	rows := []h{
 		{
 			locale:   "en",
-			eyebrow:  "Senior Frontend Developer · Ulm, Germany",
+			eyebrow:  "Senior Software Engineer · Web & Frontend · Ulm, Germany",
 			name:     "Nabeel Thurakkal",
-			subtitle: "8+ years of experience building scalable web solutions with React, TypeScript, and modern CSS.",
+			subtitle: "8+ years building scalable web applications, from SaaS admin tools to AI-driven writing products — accessible components, fast pages and tested code.",
 			ctaP:     "View Projects",
 			ctaS:     "Download CV",
 		},
 		{
 			locale:   "de",
-			eyebrow:  "Senior Frontend-Entwickler · Ulm, Deutschland",
+			eyebrow:  "Senior Software Engineer · Web & Frontend · Ulm, Deutschland",
 			name:     "Nabeel Thurakkal",
-			subtitle: "Über 8 Jahre Erfahrung in der Entwicklung skalierbarer Weblösungen mit React, TypeScript und modernem CSS.",
+			subtitle: "Über 8 Jahre Erfahrung mit skalierbaren Webanwendungen – von SaaS-Admin-Tools bis zu KI-gestützten Schreibprodukten: barrierefreie Komponenten, schnelle Seiten und getesteter Code.",
 			ctaP:     "Projekte ansehen",
 			ctaS:     "Lebenslauf herunterladen",
 		},
@@ -151,16 +151,16 @@ func insertHero(ctx context.Context, tx pgx.Tx) error {
 
 func insertAbout(ctx context.Context, tx pgx.Tx) error {
 	enFacts, _ := json.Marshal([]map[string]string{
-		{"label": "Location", "value": "Ulm, Germany", "kind": "text"},
-		{"label": "Languages", "value": "German (B1), English (Fluent)", "kind": "text"},
+		{"label": "Location", "value": "Ulm, Germany — open to relocate", "kind": "text"},
+		{"label": "Languages", "value": "English (Professional), German (B1)", "kind": "text"},
 		{"label": "Experience", "value": "8+ Years", "kind": "text"},
-		{"label": "Availability", "value": "Open to work", "kind": "status"},
+		{"label": "Availability", "value": "Available immediately", "kind": "status"},
 	})
 	deFacts, _ := json.Marshal([]map[string]string{
-		{"label": "Standort", "value": "Ulm, Deutschland", "kind": "text"},
-		{"label": "Sprachen", "value": "Deutsch (B1), Englisch (fließend)", "kind": "text"},
+		{"label": "Standort", "value": "Ulm, Deutschland – umzugsbereit", "kind": "text"},
+		{"label": "Sprachen", "value": "Englisch (verhandlungssicher), Deutsch (B1)", "kind": "text"},
 		{"label": "Erfahrung", "value": "8+ Jahre", "kind": "text"},
-		{"label": "Verfügbarkeit", "value": "Offen für neue Möglichkeiten", "kind": "status"},
+		{"label": "Verfügbarkeit", "value": "Ab sofort verfügbar", "kind": "status"},
 	})
 	rows := []struct {
 		locale, heading, body string
@@ -168,12 +168,12 @@ func insertAbout(ctx context.Context, tx pgx.Tx) error {
 	}{
 		{
 			"en", "About Me",
-			"Experienced Senior Frontend Developer with over 8 years in the industry. Specialized in building design systems, component libraries, and data-intensive dashboards. Proven track record of promoting frontend best practices and delivering high-performance SaaS products.\n\nI focus on technical precision and minimal aesthetics, ensuring that every pixel serves a purpose.",
+			"Senior software engineer with 8+ years of building scalable web applications, from SaaS admin tools to AI-driven writing products. I care about what users never see but always feel: accessible components, fast pages, tested code and docs people actually read.\n\nI'm at my best owning an initiative end to end, from architecture and code review to deploying it and keeping it healthy in production. I work on both sides of the API — designing REST contracts and building Node.js/PostgreSQL backends — and I ship what I build, containerised with Docker and operated on Kubernetes.",
 			enFacts,
 		},
 		{
 			"de", "Über mich",
-			"Erfahrener Senior Frontend-Entwickler mit über 8 Jahren Berufserfahrung. Spezialisiert auf den Aufbau von Designsystemen, Komponentenbibliotheken und datenintensiven Dashboards. Nachweislich erfolgreich darin, Frontend-Best-Practices zu fördern und leistungsstarke SaaS-Produkte zu liefern.\n\nMein Fokus liegt auf technischer Präzision und minimalistischer Ästhetik – jedes Pixel hat einen Zweck.",
+			"Senior Software Engineer mit über 8 Jahren Erfahrung in skalierbaren Webanwendungen – von SaaS-Admin-Tools bis zu KI-gestützten Schreibprodukten. Mir ist wichtig, was Nutzer nie sehen, aber immer spüren: barrierefreie Komponenten, schnelle Seiten, getesteter Code und Dokumentation, die wirklich gelesen wird.\n\nAm stärksten bin ich, wenn ich ein Vorhaben von Anfang bis Ende verantworte – von Architektur und Code-Review bis zum Deployment und dem stabilen Betrieb in Produktion. Ich arbeite auf beiden Seiten der API: Ich entwerfe REST-Schnittstellen und baue Backends mit Node.js und PostgreSQL – containerisiert mit Docker und betrieben auf Kubernetes.",
 			deFacts,
 		},
 	}
@@ -197,23 +197,33 @@ func insertSkills(ctx context.Context, tx pgx.Tx) error {
 	groups := []group{
 		{
 			slug: "languages", icon: "code",
-			titleEN: "Languages", titleDE: "Sprachen",
-			items: []string{"JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3", "Sass", "Less", "MDX"},
+			titleEN: "Languages & Markup", titleDE: "Sprachen & Markup",
+			items: []string{"TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Sass", "Less", "Responsive CSS", "MDX"},
 		},
 		{
-			slug: "frameworks", icon: "layers",
-			titleEN: "Frameworks & Libraries", titleDE: "Frameworks & Bibliotheken",
-			items: []string{"React", "React Redux", "Next.js", "React Query", "Tailwind CSS"},
+			slug: "frontend", icon: "layers",
+			titleEN: "Frontend", titleDE: "Frontend",
+			items: []string{"React", "Next.js", "Redux", "TanStack Query", "Zustand", "Context API", "next-intl (i18n)"},
 		},
 		{
-			slug: "tools", icon: "wrench",
-			titleEN: "Tools", titleDE: "Tools",
-			items: []string{"Figma", "Sketch", "Storybook", "GitHub Actions", "Datadog"},
+			slug: "backend", icon: "server",
+			titleEN: "Backend & Data", titleDE: "Backend & Daten",
+			items: []string{"Node.js", "PostgreSQL", "REST APIs", "GraphQL", "Strapi (headless CMS)"},
+		},
+		{
+			slug: "design-systems", icon: "palette",
+			titleEN: "Design Systems & UI", titleDE: "Designsysteme & UI",
+			items: []string{"Design systems", "Storybook", "Tailwind CSS", "Radix UI", "shadcn/ui", "Styled-components", "Emotion JS", "Material UI", "Ant Design"},
 		},
 		{
 			slug: "devops", icon: "terminal",
 			titleEN: "Testing & DevOps", titleDE: "Testing & DevOps",
-			items: []string{"Jest", "React Testing Library", "CI/CD Pipelines", "Agile"},
+			items: []string{"Jest", "React Testing Library", "Playwright", "Unit & E2E testing", "Docker", "Kubernetes", "Linux", "Render", "Git", "GitHub Actions", "CI/CD pipelines", "Datadog"},
+		},
+		{
+			slug: "practice", icon: "wrench",
+			titleEN: "Engineering Practice", titleDE: "Arbeitsweise & Praxis",
+			items: []string{"Web accessibility (WCAG)", "Performance optimisation", "Code & architecture reviews", "Mentoring", "Technical docs", "A/B testing", "AI voice agents (Retell)", "UI/UX design", "Figma", "Sketch", "Scrum"},
 		},
 	}
 	for i, g := range groups {
@@ -434,14 +444,24 @@ func insertExperiences(ctx context.Context, tx pgx.Tx) error {
 
 	xps := []xp{
 		{
+			company:   "Praxis Management Web App",
+			start:     time.Date(2026, 8, 1, 0, 0, 0, 0, time.UTC),
+			end:       nil,
+			location:  ptr("Freelance · Ulm, Germany"),
+			roleEN:    "Full-Stack Engineer (Freelance)",
+			summaryEN: "Building a neurology clinic's multilingual website and practice management platform with Next.js 15, React 19 and Strapi 5 — booking API, FullCalendar staff calendar, role-based admin permissions and a Retell AI voice assistant that handles appointments by phone. Deployed to Render as config-as-code on PostgreSQL (Neon).",
+			roleDE:    "Full-Stack Engineer (freiberuflich)",
+			summaryDE: "Entwicklung einer mehrsprachigen Website und Praxisverwaltungsplattform für eine neurologische Praxis mit Next.js 15, React 19 und Strapi 5 – Buchungs-API, FullCalendar-Teamkalender, rollenbasierte Admin-Rechte und ein Retell-KI-Sprachassistent, der Termine telefonisch bearbeitet. Deployment auf Render als Config-as-Code mit PostgreSQL (Neon).",
+		},
+		{
 			company:   "P19 GmbH",
 			start:     time.Date(2025, 5, 1, 0, 0, 0, 0, time.UTC),
-			end:       nil,
-			location:  ptr("Ulm, Germany"),
+			end:       ptrTime(2025, 7),
+			location:  ptr("Hybrid · Ulm, Germany"),
 			roleEN:    "Senior Frontend Developer",
-			summaryEN: "Built a comprehensive super admin dashboard from scratch and implemented backend systems with Node.js and TypeScript.",
+			summaryEN: "Built a super admin dashboard from scratch with React, React Query and Context API, along with its Node.js, TypeScript and PostgreSQL backend. Refactored the chat start page with React Query for faster, more efficient data fetching.",
 			roleDE:    "Senior Frontend-Entwickler",
-			summaryDE: "Komplette Neuentwicklung eines umfassenden Super-Admin-Dashboards sowie Aufbau von Backend-Systemen mit Node.js und TypeScript.",
+			summaryDE: "Komplette Neuentwicklung eines Super-Admin-Dashboards mit React, React Query und Context API samt Backend mit Node.js, TypeScript und PostgreSQL. Refactoring der Chat-Startseite mit React Query für schnelleres und effizienteres Datenladen.",
 		},
 		{
 			company:   "QuillBot",
@@ -449,9 +469,9 @@ func insertExperiences(ctx context.Context, tx pgx.Tx) error {
 			end:       ptrTime(2024, 8),
 			location:  ptr("Remote"),
 			roleEN:    "Senior Frontend Developer",
-			summaryEN: "Developed the StyleQ design system and revamped all major product pages, significantly boosting conversion rates.",
+			summaryEN: "Led the build of StyleQ, QuillBot's WCAG-accessible design system in React and TypeScript, and moved all product pages onto it — improving user experience, conversion rate and revenue. Led UI/UX decisions, wrote the Storybook documentation, mentored junior engineers, and ran A/B tests with Amplitude.",
 			roleDE:    "Senior Frontend-Entwickler",
-			summaryDE: "Entwicklung des StyleQ Designsystems und Überarbeitung aller wichtigen Produktseiten, mit deutlicher Steigerung der Conversion-Rate.",
+			summaryDE: "Leitung der Entwicklung von StyleQ, QuillBots WCAG-konformem Designsystem in React und TypeScript, und Migration sämtlicher Produktseiten darauf – mit spürbaren Verbesserungen bei Nutzererlebnis, Conversion-Rate und Umsatz. Verantwortung für UI/UX-Entscheidungen, Storybook-Dokumentation, Mentoring von Junior-Entwicklern und A/B-Tests mit Amplitude.",
 		},
 		{
 			company:   "Cleartrip",
@@ -459,9 +479,9 @@ func insertExperiences(ctx context.Context, tx pgx.Tx) error {
 			end:       ptrTime(2022, 3),
 			location:  ptr("Remote"),
 			roleEN:    "Senior UI Engineer",
-			summaryEN: "Led the 'Bento' component library and the migration of hotels and the mobile PWA to modern React architectures.",
+			summaryEN: "Built Cleartrip's Bento component library from scratch with React, SCSS, Gatsby and Storybook, then used it to revamp the flights frontend. Built the UI components for every hotel booking page in the mobile PWA and migrated the hotels pages to the desktop PWA.",
 			roleDE:    "Senior UI Engineer",
-			summaryDE: "Leitung der „Bento“-Komponentenbibliothek sowie der Migration der Hotelplattform und der mobilen PWA auf moderne React-Architekturen.",
+			summaryDE: "Aufbau von Cleartrips Komponentenbibliothek „Bento“ von Grund auf mit React, SCSS, Gatsby und Storybook und anschließende Überarbeitung des Flug-Frontends damit. Entwicklung der UI-Komponenten aller Hotelbuchungsseiten der mobilen PWA sowie Migration der Hotelseiten in die Desktop-PWA.",
 		},
 		{
 			company:   "QBurst Technologies",
@@ -469,9 +489,9 @@ func insertExperiences(ctx context.Context, tx pgx.Tx) error {
 			end:       ptrTime(2018, 7),
 			location:  nil,
 			roleEN:    "Senior Frontend Engineer",
-			summaryEN: "Worked on large-scale applications including Millicom TIGO using React and Node.js.",
+			summaryEN: "Joined as a Software Engineer in 2014. Maintained Millicom TIGO's React and Node.js application, built push notifications for SPOT M3 in React Native, and delivered the frontend of a business-forecasting platform for Takamol Holdings. Shipped W3C-compliant, cross-browser pages in daily Scrum teams.",
 			roleDE:    "Senior Frontend Engineer",
-			summaryDE: "Arbeit an Großprojekten, u. a. Millicom TIGO, mit React und Node.js.",
+			summaryDE: "Einstieg 2014 als Software Engineer. Betreuung der React- und Node.js-Anwendung von Millicom TIGO, Entwicklung von Push-Benachrichtigungen für SPOT M3 mit React Native sowie des Frontends einer Business-Forecasting-Plattform für Takamol Holdings. Auslieferung W3C-konformer, browserübergreifender Seiten in täglichen Scrum-Teams.",
 		},
 	}
 

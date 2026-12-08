@@ -1,6 +1,6 @@
 # portfolio-claude
 
-Personal portfolio for **Nabeel Thurakkal** — Senior Frontend Developer, Ulm, Germany.
+Personal portfolio for **Nabeel Thurakkal** — Senior Software Engineer (Web & Frontend), Ulm, Germany.
 
 Multilingual (EN / DE), statically generated, content-driven from a Go + Postgres backend.
 

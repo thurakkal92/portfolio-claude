@@ -1,4 +1,12 @@
-import { Code, Layers, Wrench, Terminal, type LucideIcon } from "lucide-react";
+import {
+  Code,
+  Layers,
+  Wrench,
+  Terminal,
+  Server,
+  Palette,
+  type LucideIcon,
+} from "lucide-react";
 import type { SkillGroup } from "@/lib/types";
 
 const icons: Record<string, LucideIcon> = {
@@ -6,6 +14,8 @@ const icons: Record<string, LucideIcon> = {
   layers: Layers,
   wrench: Wrench,
   terminal: Terminal,
+  server: Server,
+  palette: Palette,
 };
 
 export function SkillsSection({ skills }: { skills: SkillGroup[] }) {

@@ -52,7 +52,7 @@ export function personJsonLd(content: ContentPayload): string {
     "@context": "https://schema.org",
     "@type": "Person",
     name: content.hero.name,
-    jobTitle: "Senior Frontend Developer",
+    jobTitle: "Senior Software Engineer",
     url: siteUrl(),
     email: email?.replace(/^mailto:/, ""),
     address: {
