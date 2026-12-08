@@ -123,7 +123,7 @@ func insertHero(ctx context.Context, tx pgx.Tx) error {
 	rows := []h{
 		{
 			locale:   "en",
-			eyebrow:  "Senior Software Engineer · Web & Frontend · Ulm, Germany",
+			eyebrow:  "Senior Frontend Engineer · Ulm, Germany",
 			name:     "Nabeel Thurakkal",
 			subtitle: "8+ years building scalable web applications, from SaaS admin tools to AI-driven writing products — accessible components, fast pages and tested code.",
 			ctaP:     "View Projects",
@@ -131,7 +131,7 @@ func insertHero(ctx context.Context, tx pgx.Tx) error {
 		},
 		{
 			locale:   "de",
-			eyebrow:  "Senior Software Engineer · Web & Frontend · Ulm, Deutschland",
+			eyebrow:  "Senior Frontend Engineer · Ulm, Deutschland",
 			name:     "Nabeel Thurakkal",
 			subtitle: "Über 8 Jahre Erfahrung mit skalierbaren Webanwendungen – von SaaS-Admin-Tools bis zu KI-gestützten Schreibprodukten: barrierefreie Komponenten, schnelle Seiten und getesteter Code.",
 			ctaP:     "Projekte ansehen",
