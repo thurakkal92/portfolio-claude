@@ -1,6 +1,11 @@
 # One command for local dev: `docker compose up`
 # Brings up Postgres, the Go backend, and the Next.js frontend with hot reload.
 # No local installs of Go, Node, or Postgres required.
+#
+# Host ports default to 3000 / 8080 / 5433. If another project is already
+# using one, override it in a local `.env` (git-ignored) rather than editing
+# this file — see .env.example:
+#   FRONTEND_PORT=3001
 
 services:
   postgres:
@@ -12,7 +17,7 @@ services:
       POSTGRES_PASSWORD: portfolio
       POSTGRES_DB: portfolio
     ports:
-      - "5433:5432"            # host:container — connect from your Mac with psql -p 5433
+      - "${POSTGRES_PORT:-5433}:5432"   # host:container — psql -p ${POSTGRES_PORT:-5433}
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
@@ -31,7 +36,7 @@ services:
     environment:
       DATABASE_URL: postgres://portfolio:portfolio@postgres:5432/portfolio?sslmode=disable
       PORT: "8080"
-      ALLOWED_ORIGINS: "http://localhost:3000"
+      ALLOWED_ORIGINS: "http://localhost:${FRONTEND_PORT:-3000}"
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       CONTACT_FROM: ${CONTACT_FROM:-no-reply@thurakkal.com}
       CONTACT_TO: ${CONTACT_TO:-nabeel@thurakkal.com}
@@ -39,7 +44,7 @@ services:
       RUN_MIGRATIONS: "true"
       SEED_ON_START: "true"
     ports:
-      - "8080:8080"
+      - "${BACKEND_PORT:-8080}:8080"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
       interval: 5s
@@ -55,10 +60,10 @@ services:
         condition: service_healthy
     environment:
       API_BASE_URL: http://backend:8080
-      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:${FRONTEND_PORT:-3000}}
       WATCHPACK_POLLING: "true"       # Reliable file watching across Docker on macOS/Windows
     ports:
-      - "3000:3000"
+      - "${FRONTEND_PORT:-3000}:3000"
     volumes:
       - ./frontend:/app             # bind-mount source for hot reload
       - /app/node_modules           # keep image node_modules

@@ -27,3 +27,6 @@ postgres-data/
 # Build artifacts
 dist/
 coverage/
+
+# Deploy CLI state
+.vercel/
